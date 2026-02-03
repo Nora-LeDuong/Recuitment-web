@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class SavedJob extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'candidate_id',
+        'job_post_id',
+    ];
+
+    public function candidate()
+    {
+        return $this->belongsTo(Candidate::class);
+    }
+
+    public function jobPost()
+    {
+        return $this->belongsTo(JobPost::class);
+    }
+}
