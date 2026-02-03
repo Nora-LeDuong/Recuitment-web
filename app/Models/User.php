@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    
     use HasFactory, Notifiable;
 
     /**
@@ -51,7 +51,7 @@ class User extends Authenticatable
         ];
     }
 
-    // Role check methods
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
@@ -67,7 +67,7 @@ class User extends Authenticatable
         return $this->role === 'candidate';
     }
 
-    // Relationships
+
     public function candidate()
     {
         return $this->hasOne(Candidate::class);
