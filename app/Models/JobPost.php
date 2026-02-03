@@ -39,8 +39,7 @@ class JobPost extends Model
         'is_featured' => 'boolean',
         'views' => 'integer',
     ];
-
-    // Relationships
+    
     public function company()
     {
         return $this->belongsTo(Company::class);
