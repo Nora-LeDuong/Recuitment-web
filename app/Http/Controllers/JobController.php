@@ -14,7 +14,6 @@ class JobController extends Controller
         $query = JobPost::with(['company', 'category', 'location'])
             ->active();
 
-        // Search by keyword
         if ($request->filled('keyword')) {
             $keyword = $request->keyword;
             $query->where(function ($q) use ($keyword) {
@@ -26,27 +25,22 @@ class JobController extends Controller
             });
         }
 
-        // Filter by category
         if ($request->filled('category')) {
             $query->where('category_id', $request->category);
         }
 
-        // Filter by location
         if ($request->filled('location')) {
             $query->where('location_id', $request->location);
         }
 
-        // Filter by job type
         if ($request->filled('job_type')) {
             $query->where('job_type', $request->job_type);
         }
 
-        // Filter by experience
         if ($request->filled('experience')) {
             $query->where('experience_required', '<=', $request->experience);
         }
 
-        // Filter by salary
         if ($request->filled('salary_min')) {
             $query->where('salary_max', '>=', $request->salary_min);
         }
@@ -54,7 +48,6 @@ class JobController extends Controller
             $query->where('salary_min', '<=', $request->salary_max);
         }
 
-        // Sort
         $sortBy = $request->get('sort', 'latest');
         switch ($sortBy) {
             case 'salary_high':

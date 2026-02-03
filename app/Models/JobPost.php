@@ -40,7 +40,6 @@ class JobPost extends Model
         'views' => 'integer',
     ];
 
-    // Relationships
     public function company()
     {
         return $this->belongsTo(Company::class);
@@ -66,7 +65,6 @@ class JobPost extends Model
         return $this->hasMany(SavedJob::class);
     }
 
-    // Scopes
     public function scopeApproved($query)
     {
         return $query->where('status', 'approved');
@@ -86,7 +84,6 @@ class JobPost extends Model
             });
     }
 
-    // Helpers
     public function getSalaryRangeAttribute()
     {
         if ($this->salary_type === 'negotiable') {
