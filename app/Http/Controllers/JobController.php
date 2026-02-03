@@ -14,7 +14,10 @@ class JobController extends Controller
         $query = JobPost::with(['company', 'category', 'location'])
             ->active();
 
-        // Search by keyword
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('keyword')) {
             $keyword = $request->keyword;
             $query->where(function ($q) use ($keyword) {
@@ -26,27 +29,42 @@ class JobController extends Controller
             });
         }
 
-        // Filter by category
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('category')) {
             $query->where('category_id', $request->category);
         }
 
-        // Filter by location
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('location')) {
             $query->where('location_id', $request->location);
         }
 
-        // Filter by job type
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('job_type')) {
             $query->where('job_type', $request->job_type);
         }
 
-        // Filter by experience
+<<<<<<< HEAD
+=======
+     
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('experience')) {
             $query->where('experience_required', '<=', $request->experience);
         }
 
-        // Filter by salary
+<<<<<<< HEAD
+=======
+        
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         if ($request->filled('salary_min')) {
             $query->where('salary_max', '>=', $request->salary_min);
         }
@@ -54,7 +72,10 @@ class JobController extends Controller
             $query->where('salary_min', '<=', $request->salary_max);
         }
 
-        // Sort
+<<<<<<< HEAD
+=======
+
+>>>>>>> dc3132d056d694b4875acea9aabfddeb6f2de467
         $sortBy = $request->get('sort', 'latest');
         switch ($sortBy) {
             case 'salary_high':
