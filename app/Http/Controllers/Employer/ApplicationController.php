@@ -15,7 +15,6 @@ class ApplicationController extends Controller
         $user = Auth::user();
         $company = $user->company;
 
-        // Check if this application belongs to the employer's job
         if ($application->jobPost->company_id !== $company->id) {
             abort(403);
         }
@@ -44,7 +43,6 @@ class ApplicationController extends Controller
 
         $application->load(['candidate.user', 'jobPost', 'cv']);
 
-        // Mark as reviewed if still pending
         if ($application->status === 'pending') {
             $application->update(['status' => 'reviewed']);
         }
